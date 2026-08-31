@@ -1,0 +1,27 @@
+{
+  "name": "gestao-espacos-corporativos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistema Inteligente de Gestao e Otimizacao de Espacos Corporativos - MVP (ISTQB CT-AI)",
+  "type": "module",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c blue,green \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "npm -w server run dev",
+    "dev:client": "npm -w client run dev",
+    "build": "npm -w client run build",
+    "start": "npm -w server run start",
+    "test": "npm -w server run test -- --run && npm -w client run test -- --run",
+    "test:server": "npm -w server run test -- --run",
+    "test:client": "npm -w client run test -- --run"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}
