@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+jobs:
+  build-e-testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Validar / build da aplicacao
+        run: npm run build
+
+      - name: Testes automatizados (motor + API + frontend)
+        run: npm test
+
+      - name: Resultado
+        if: always()
+        run: echo "Pipeline concluido - uma mudanca so chega ao cliente apos build + testes."
